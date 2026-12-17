@@ -93,3 +93,7 @@ cd asdlc && uv run pytest
 
 Unit tests use a fake memory runner. Query validation runs against a recorded `describe` fixture. Integration
 tests run the real engine in a temporary data dir.
+
+## Sources
+
+The role skills adapt method from BMAD-METHOD and Matt Pocock's skills (both MIT). See `skills/SOURCES.md`.

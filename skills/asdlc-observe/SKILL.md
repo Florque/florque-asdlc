@@ -72,3 +72,12 @@ RETURN w.id AS id, w.updated_at - w.created_at AS lead_time
 
 Dialects differ between backends: `duration.between(...)` is not available on the Ladybug backend, so prefer
 subtraction. Each result carries the `backend` it ran on.
+
+Done tasks with no recorded result (a task marked done without a deliverable should not exist; this
+finds the ones that slipped past the contract, for example after a manual edit):
+
+```cypher
+MATCH (t:WorkItem)-[:PART_OF]->(e:WorkItem)
+WHERE t.status = 'done' AND e.kind = 'epic' AND NOT (t)-[:PRODUCES]->(:Deliverable)
+RETURN e.id AS epic, t.id AS task
+```

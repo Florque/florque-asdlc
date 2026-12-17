@@ -12,15 +12,18 @@ work (campaigns, copy, positioning, launch or announcement materials, messaging)
 
 ## Procedure
 
-1. Read the brief: the task, its epic and initiative, the goals it serves (`goals`), signals about
-   them (`documents` include signals and research), and sibling launch items, so the messaging matches.
-2. Produce the artifact: positioning statement, campaign copy, launch post, announcement. Keep it
-   in a file the user can review (for example `marketing/` in the repo) or a shared link.
-3. Record each artifact:
+1. Run the ready-to-work check: `skills/asdlc-workflow/references/ready-check.md`. Stop if it fails.
+2. Read the brief: the task, its epic and initiative, the goals it serves (`goals`), signals about them
+   (`documents` include signals and research), and sibling launch items, so the messaging matches.
+3. Set the measurable target first, then the channels: `references/launch-plan.md`. Claims must trace to a
+   signal or document in the graph; if a fact is missing, research it or ask the owner
+   (`skills/asdlc-workflow/references/open-questions.md`).
+4. Produce the artifact in a file the user can review (for example `marketing/` in the repo) or a shared link.
+5. Record each artifact:
    `scripts/asdlc deliver <ID> --kind document --uri "<artifact link or path>" --summary "<what it is for, audience, channel>"`.
    Use `--kind other` for anything that is not a document, such as a scheduled post.
-4. Do not publish or send anything outside the repository without explicit user approval.
-5. Return to `asdlc-workflow` for the finish step.
+6. Do not publish or send anything outside the repository without explicit user approval.
+7. Return to `asdlc-workflow` for the finish step.
 
 ## Contract (checked by `scripts/asdlc transition <ID> done`)
 

@@ -12,16 +12,19 @@ description: "Designer role for ASDLC: produce the design deliverable for an act
 
 ## Procedure
 
-1. Read the brief: the task, its epic, initiative and goals, existing design documents on the
-   item or its ancestors (`documents`), and siblings, so the design fits what is already decided.
-2. Produce the design. Write the artifact in a location the user can open (a file in the repo's
-   `design/` folder, or a shared link). Write the specification in plain text so it can be reviewed.
-3. Record it as a deliverable with a link to the artifact:
+1. Run the ready-to-work check: `skills/asdlc-workflow/references/ready-check.md`. Stop if it fails.
+2. Read the brief: the task, its epic, initiative and goals, existing design documents on the item or
+   its ancestors (`documents`), and siblings, so the design fits what is already decided.
+3. Produce the design to the contract in `references/design-contract.md`: flows, every state, accessibility,
+   and the decisions made and rejected. Use a prototype only to answer one named question
+   (`references/prototype.md`). Write it to a location the user can open, in plain text, so it can be reviewed.
+4. Open design decisions follow `skills/asdlc-workflow/references/open-questions.md`. Do not decide product behaviour.
+5. Record it as a deliverable with a link to the artifact:
    `scripts/asdlc deliver <ID> --kind document --uri "<artifact link or path>" --summary "<what the design covers and the decisions it makes>"`.
    If the result is not a document (for example a prototype link), use `--kind other`.
-4. If the design makes a product or architecture decision that other items must follow, add a
-   Document with `about` pointing at the initiative so later skills read it.
-5. Return to `asdlc-workflow` for the finish step.
+6. If the design makes a product or architecture decision that other items must follow, add a Document
+   with `about` pointing at the initiative so later skills read it.
+7. Return to `asdlc-workflow` for the finish step.
 
 ## Contract (checked by `scripts/asdlc transition <ID> done`)
 

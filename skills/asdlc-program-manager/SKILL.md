@@ -13,22 +13,21 @@ and marketing tasks name the design or campaign work explicitly).
 
 ## Procedure
 
-1. Read the brief: the epic, its initiative (`ancestors`), goals, existing children and siblings,
+1. Run the ready-to-work check: `skills/asdlc-workflow/references/ready-check.md`. Stop if it fails.
+2. Read the brief: the epic, its initiative (`ancestors`), goals, existing children and siblings,
    and dependencies.
-2. Split the epic into tasks. Each task is the smallest unit one actor can finish, with acceptance
-   criteria. Use `kind=task` (or `kind=bug` for a defect).
-3. Create each task under the epic:
+3. Split the epic into vertical, verifiable tasks: `references/task-slicing.md`. Use `kind=task`, or
+   `kind=bug` for a defect.
+4. Create each task under the epic:
    ```sh
    scripts/asdlc graph remember_entity '{"entity_type": "WorkItem", "properties": {
      "title": "...", "summary": "...", "status": "proposed", "kind": "task",
      "part_of": "<EPIC ID>", "acceptance_criteria": "..."}}'
    ```
    New tasks start as `proposed`. A human confirms them before agents pick them up.
-4. Wire real blocking relations with `depends_on` (task A cannot finish until task B is done):
-   `scripts/asdlc graph link_entities '{"from_id": "<A>", "relation_type": "depends_on", "to_id": "<B>"}'`.
-   Use it only for hard prerequisites. Related work is not a dependency.
-5. Record the program-manager deliverable: `scripts/asdlc deliver <ID> --kind other --summary "<breakdown: N tasks, key dependencies>"`.
-6. Return to `asdlc-workflow` for the finish step.
+5. Wire hard blockers only: `scripts/asdlc graph link_entities '{"from_id": "<A>", "relation_type": "depends_on", "to_id": "<B>"}'`.
+6. Record the deliverable: `scripts/asdlc deliver <ID> --kind other --summary "<breakdown: N tasks, key dependencies>"`.
+7. Return to `asdlc-workflow` for the finish step.
 
 ## Contract (checked by `scripts/asdlc transition <ID> done`)
 

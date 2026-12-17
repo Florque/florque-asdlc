@@ -7,21 +7,25 @@ description: "Engineer role for ASDLC: implement the code or technical change fo
 
 **Target:** a `WorkItem` with `kind=task` or `kind=bug` that is not a design or marketing task.
 
-**Job:** make the change, then record the commit and pull request on the work item.
+**Job:** make the change, review it, then record the commit and pull request on the work item.
 
 ## Procedure
 
-1. Read the brief: the task, its epic and initiative, goals, dependencies (`depends_on` must be
+1. Run the ready-to-work check: `skills/asdlc-workflow/references/ready-check.md`. Stop if it fails.
+2. Read the brief: the task, its epic and initiative, goals, dependencies (`depends_on` must be
    done first), documents (specs and contracts) and siblings.
-2. Work in the repository. Make the change on a branch, commit, and open a pull request.
-   Follow the project's own conventions (CLAUDE.md, tests, linters).
-3. Record each result:
+3. Bugs (`kind=bug`) first reproduce the failure: `references/diagnosing-bugs.md`.
+4. Work in the repository on a branch. Build test-first, one slice at a time: `references/tdd.md`.
+   Follow the project's own conventions (CLAUDE.md, tests, linters). Design choices use
+   `references/design-vocabulary.md`.
+5. Review the change on the Standards and Spec axes: `references/review.md`. Fix findings before delivering.
+6. Open the pull request with the body shape in `references/pr.md`, then record each result:
    ```sh
    scripts/asdlc deliver <ID> --kind commit --uri "<commit URL or SHA>" --summary "<what the commit changes>"
    scripts/asdlc deliver <ID> --kind pull_request --uri "<PR URL>" --summary "<what the PR delivers>"
    ```
    A pull request deliverable is what proves the work. Record the commit too when there is one.
-4. Return to `asdlc-workflow` for the finish step.
+7. Return to `asdlc-workflow` for the finish step.
 
 ## Contract (checked by `scripts/asdlc transition <ID> done`)
 
