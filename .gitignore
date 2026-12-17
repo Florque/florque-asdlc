@@ -6,3 +6,5 @@ __pycache__/
 .asdlc/data/*
 !.asdlc/data/asdlc.lbdb
 .claude/skills/
+.asdlc/venv/
+.asdlc/toolkit
