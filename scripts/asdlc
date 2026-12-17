@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+# Run this project's asdlc CLI. Uses only the project's environment, data and skills; nothing global.
+# Overrides: MEMORY_DATA_DIR, ASDLC_MEMORY_BIN, ASDLC_SKILL_DIR, ASDLC_HOME (for tests and scratch runs).
+root="$(cd "$(dirname "$0")/.." && pwd -P)"
+export MEMORY_DATA_DIR="${MEMORY_DATA_DIR:-$root/.asdlc/data}"
+export ASDLC_MEMORY_BIN="${ASDLC_MEMORY_BIN:-$root/asdlc/.venv/bin/memory-engine}"
+export ASDLC_SKILL_DIR="${ASDLC_SKILL_DIR:-$root/.claude/skills}"
+export ASDLC_HOME="${ASDLC_HOME:-$root/.asdlc}"
+exec "$root/asdlc/.venv/bin/asdlc" "$@"

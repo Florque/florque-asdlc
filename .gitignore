@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# .asdlc holds the project setup. Only the project graph is tracked; generated skills and any other data are not.
+.asdlc/data/*
+!.asdlc/data/asdlc.lbdb
+.claude/skills/
