@@ -1,0 +1,791 @@
+{
+  "status": "success",
+  "ontology": "asdlc",
+  "title": "ASDLC Work Graph Ontology",
+  "identifier": "id",
+  "containment": "part_of",
+  "root": "Project",
+  "classes": {
+    "Project": {
+      "description": "WHAT: The root of everything: one product or effort. BRANCH: root.",
+      "annotations": {
+        "branch": "root",
+        "use_when": "Starting a new product or effort. Describe it in the summary. Create it first; every other node hangs off it, directly or through a parent.",
+        "not_for": "Teams, themes or labels. Use Actor for people and teams."
+      },
+      "discriminator": null,
+      "properties": {
+        "id": {
+          "range": [
+            "string"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Stable unique id. Never reuse.",
+          "identifier": true
+        },
+        "title": {
+          "range": [
+            "string"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "Short name, under 80 chars. Must make sense without its parent."
+        },
+        "summary": {
+          "range": [
+            "string"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "1-3 sentences stating what this node is and why it matters. This is what agents read first when building context, so keep it self-contained."
+        },
+        "status": {
+          "range": [
+            "Status"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": ""
+        }
+      },
+      "edges": {
+        "owned_by": {
+          "range": [
+            "Actor"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Accountability. \"This Actor answers for it.\" One owner per node.",
+          "rel_type": "OWNED_BY"
+        }
+      },
+      "rules": []
+    },
+    "Goal": {
+      "description": "WHAT: A desired outcome: an objective, or a key result that measures it. BRANCH: goals (why).",
+      "annotations": {
+        "branch": "goals",
+        "use_when": "Recording why work exists or what success looks like. Objective for the outcome, key_result for its measurable proof. This is the only place the \"why\" lives.",
+        "not_for": "Work that someone does (use WorkItem), or raw numbers (use Signal, then link with about)."
+      },
+      "discriminator": "level",
+      "properties": {
+        "id": {
+          "range": [
+            "string"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Stable unique id. Never reuse.",
+          "identifier": true
+        },
+        "title": {
+          "range": [
+            "string"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "Short name, under 80 chars. Must make sense without its parent."
+        },
+        "summary": {
+          "range": [
+            "string"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "1-3 sentences stating what this node is and why it matters. This is what agents read first when building context, so keep it self-contained."
+        },
+        "status": {
+          "range": [
+            "Status"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": ""
+        },
+        "target": {
+          "range": [
+            "string"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "For key_result. Measurable success condition with number and date, e.g. \"Activation rate >= 40% by 2027-03-31\"."
+        },
+        "due": {
+          "range": [
+            "date"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": ""
+        },
+        "level": {
+          "range": [
+            "GoalLevel"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": ""
+        }
+      },
+      "edges": {
+        "owned_by": {
+          "range": [
+            "Actor"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Accountability. \"This Actor answers for it.\" One owner per node.",
+          "rel_type": "OWNED_BY"
+        },
+        "part_of": {
+          "range": [
+            "Goal",
+            "Project"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "Containment. \"This lives inside that.\" The tree skeleton: task part_of epic or initiative, epic part_of initiative, key_result part_of objective, person part_of team. Initiatives, objectives, documents and signals are part_of the Project. Exactly one parent per node. Every node except the Project has one, so every chain ends at the root.",
+          "rel_type": "PART_OF"
+        }
+      },
+      "rules": [
+        {
+          "description": "A key result must be measurable.",
+          "when": {
+            "level": "key_result"
+          },
+          "require": [
+            "target"
+          ]
+        }
+      ]
+    },
+    "WorkItem": {
+      "description": "WHAT: Anything someone does, from initiative down to task or bug. BRANCH: execution (what and when).",
+      "annotations": {
+        "branch": "execution",
+        "use_when": "Creating or updating planned work. Start with an initiative that serves a goal; add epics only when an initiative needs structure. Default to kind=task.",
+        "not_for": "Outcomes or targets (Goal), written requirements (Document)."
+      },
+      "discriminator": "kind",
+      "properties": {
+        "id": {
+          "range": [
+            "string"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Stable unique id. Never reuse.",
+          "identifier": true
+        },
+        "title": {
+          "range": [
+            "string"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "Short name, under 80 chars. Must make sense without its parent."
+        },
+        "summary": {
+          "range": [
+            "string"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "1-3 sentences stating what this node is and why it matters. This is what agents read first when building context, so keep it self-contained."
+        },
+        "status": {
+          "range": [
+            "Status"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": ""
+        },
+        "acceptance_criteria": {
+          "range": [
+            "string"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "For WorkItem. Checkable conditions for \"done\"."
+        },
+        "due": {
+          "range": [
+            "date"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": ""
+        },
+        "kind": {
+          "range": [
+            "WorkKind"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": ""
+        }
+      },
+      "edges": {
+        "owned_by": {
+          "range": [
+            "Actor"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Accountability. \"This Actor answers for it.\" One owner per node.",
+          "rel_type": "OWNED_BY"
+        },
+        "part_of": {
+          "range": [
+            "WorkItem",
+            "Project"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "Containment. \"This lives inside that.\" The tree skeleton: task part_of epic or initiative, epic part_of initiative, key_result part_of objective, person part_of team. Initiatives, objectives, documents and signals are part_of the Project. Exactly one parent per node. Every node except the Project has one, so every chain ends at the root.",
+          "rel_type": "PART_OF"
+        },
+        "serves": {
+          "range": [
+            "Goal"
+          ],
+          "required": false,
+          "multivalued": true,
+          "description": "Purpose link. \"This exists to achieve that goal.\" An initiative serves one or more objectives or key results; epics and tasks inherit it through part_of.",
+          "rel_type": "SERVES"
+        },
+        "depends_on": {
+          "range": [
+            "WorkItem"
+          ],
+          "required": false,
+          "multivalued": true,
+          "description": "Hard prerequisite. \"Cannot finish or start until that is done.\" Use only for real blocking. If it is just related, use `about`.",
+          "rel_type": "DEPENDS_ON"
+        },
+        "produces": {
+          "range": [
+            "Deliverable"
+          ],
+          "required": false,
+          "multivalued": true,
+          "description": "Result. \"This work item produced that.\" A done work item must have at least one deliverable.",
+          "rel_type": "PRODUCES"
+        }
+      },
+      "rules": [
+        {
+          "description": "An initiative must serve at least one goal.",
+          "when": {
+            "kind": "initiative"
+          },
+          "require": [
+            "serves"
+          ]
+        },
+        {
+          "description": "A done work item must have at least one deliverable.",
+          "when": {
+            "status": "done"
+          },
+          "require": [
+            "produces"
+          ]
+        }
+      ]
+    },
+    "Deliverable": {
+      "description": "WHAT: The result of a work item: a commit, pull request or document it produced. BRANCH: execution (what came out).",
+      "annotations": {
+        "branch": "execution",
+        "use_when": "Recording what finished work produced. Create it, then link it from the work item with produces.",
+        "not_for": "Planned work (WorkItem), or long-form knowledge consulted later (Document)."
+      },
+      "discriminator": "kind",
+      "properties": {
+        "id": {
+          "range": [
+            "string"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Stable unique id. Never reuse.",
+          "identifier": true
+        },
+        "title": {
+          "range": [
+            "string"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "Short name, under 80 chars. Must make sense without its parent."
+        },
+        "summary": {
+          "range": [
+            "string"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "1-3 sentences stating what this node is and why it matters. This is what agents read first when building context, so keep it self-contained."
+        },
+        "status": {
+          "range": [
+            "Status"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": ""
+        },
+        "uri": {
+          "range": [
+            "string"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "For Document and Deliverable. Where the full content or result lives (path, URL, commit, file id). The graph stores the summary, not the body."
+        },
+        "kind": {
+          "range": [
+            "DeliverableKind"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": ""
+        }
+      },
+      "edges": {
+        "owned_by": {
+          "range": [
+            "Actor"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Accountability. \"This Actor answers for it.\" One owner per node.",
+          "rel_type": "OWNED_BY"
+        },
+        "part_of": {
+          "range": [
+            "Project"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "Containment. \"This lives inside that.\" The tree skeleton: task part_of epic or initiative, epic part_of initiative, key_result part_of objective, person part_of team. Initiatives, objectives, documents and signals are part_of the Project. Exactly one parent per node. Every node except the Project has one, so every chain ends at the root.",
+          "rel_type": "PART_OF"
+        }
+      },
+      "rules": []
+    },
+    "Document": {
+      "description": "WHAT: A pointer plus summary for long-form content: specs, designs, guidelines, references. BRANCH: knowledge (what is true).",
+      "annotations": {
+        "branch": "knowledge",
+        "use_when": "Content must be consulted while working. Store the summary here and the body at `uri`. Link to the thing it covers with about.",
+        "not_for": "Observations or numbers (Signal)."
+      },
+      "discriminator": "kind",
+      "properties": {
+        "id": {
+          "range": [
+            "string"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Stable unique id. Never reuse.",
+          "identifier": true
+        },
+        "title": {
+          "range": [
+            "string"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "Short name, under 80 chars. Must make sense without its parent."
+        },
+        "summary": {
+          "range": [
+            "string"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "1-3 sentences stating what this node is and why it matters. This is what agents read first when building context, so keep it self-contained."
+        },
+        "status": {
+          "range": [
+            "Status"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": ""
+        },
+        "uri": {
+          "range": [
+            "string"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "For Document and Deliverable. Where the full content or result lives (path, URL, commit, file id). The graph stores the summary, not the body."
+        },
+        "kind": {
+          "range": [
+            "DocKind"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": ""
+        }
+      },
+      "edges": {
+        "owned_by": {
+          "range": [
+            "Actor"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Accountability. \"This Actor answers for it.\" One owner per node.",
+          "rel_type": "OWNED_BY"
+        },
+        "part_of": {
+          "range": [
+            "Project"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "Containment. \"This lives inside that.\" The tree skeleton: task part_of epic or initiative, epic part_of initiative, key_result part_of objective, person part_of team. Initiatives, objectives, documents and signals are part_of the Project. Exactly one parent per node. Every node except the Project has one, so every chain ends at the root.",
+          "rel_type": "PART_OF"
+        },
+        "about": {
+          "range": [
+            "WorkItem",
+            "Goal",
+            "Project"
+          ],
+          "required": false,
+          "multivalued": true,
+          "description": "Subject link. \"This talks about that.\" A spec Document about an initiative, a metric Signal about a key result, feedback about a task or the Project.",
+          "rel_type": "ABOUT"
+        }
+      },
+      "rules": []
+    },
+    "Signal": {
+      "description": "WHAT: An observation from the world: metric, feedback, research finding or experiment result. BRANCH: evidence (what we learned).",
+      "annotations": {
+        "branch": "evidence",
+        "use_when": "Capturing something observed rather than planned. Metrics track key results (link with about); record the number in value and the origin in source.",
+        "not_for": "Plans, requirements, or targets (use Goal)."
+      },
+      "discriminator": "kind",
+      "properties": {
+        "id": {
+          "range": [
+            "string"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Stable unique id. Never reuse.",
+          "identifier": true
+        },
+        "title": {
+          "range": [
+            "string"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "Short name, under 80 chars. Must make sense without its parent."
+        },
+        "summary": {
+          "range": [
+            "string"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "1-3 sentences stating what this node is and why it matters. This is what agents read first when building context, so keep it self-contained."
+        },
+        "status": {
+          "range": [
+            "Status"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": ""
+        },
+        "observed_at": {
+          "range": [
+            "datetime"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": ""
+        },
+        "value": {
+          "range": [
+            "string"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "For Signal. The measured value or the key quote or finding."
+        },
+        "source": {
+          "range": [
+            "string"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "For Signal. Where it came from (tool, person, channel, link)."
+        },
+        "kind": {
+          "range": [
+            "SignalKind"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": ""
+        }
+      },
+      "edges": {
+        "owned_by": {
+          "range": [
+            "Actor"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Accountability. \"This Actor answers for it.\" One owner per node.",
+          "rel_type": "OWNED_BY"
+        },
+        "part_of": {
+          "range": [
+            "Project"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "Containment. \"This lives inside that.\" The tree skeleton: task part_of epic or initiative, epic part_of initiative, key_result part_of objective, person part_of team. Initiatives, objectives, documents and signals are part_of the Project. Exactly one parent per node. Every node except the Project has one, so every chain ends at the root.",
+          "rel_type": "PART_OF"
+        },
+        "about": {
+          "range": [
+            "Goal",
+            "WorkItem",
+            "Project"
+          ],
+          "required": false,
+          "multivalued": true,
+          "description": "Subject link. \"This talks about that.\" A spec Document about an initiative, a metric Signal about a key result, feedback about a task or the Project.",
+          "rel_type": "ABOUT"
+        }
+      },
+      "rules": []
+    },
+    "Actor": {
+      "description": "WHAT: Someone who can own or do work: person, team or agent. BRANCH: organization (who).",
+      "annotations": {
+        "branch": "organization",
+        "use_when": "Resolving ownership or access, routing a question, or attributing a change. Agents get their own Actor so their writes are traceable.",
+        "not_for": "Roles or skills as abstractions. Access levels live on the member_of edge."
+      },
+      "discriminator": "kind",
+      "properties": {
+        "id": {
+          "range": [
+            "string"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Stable unique id. Never reuse.",
+          "identifier": true
+        },
+        "title": {
+          "range": [
+            "string"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "Short name, under 80 chars. Must make sense without its parent."
+        },
+        "summary": {
+          "range": [
+            "string"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": "1-3 sentences stating what this node is and why it matters. This is what agents read first when building context, so keep it self-contained."
+        },
+        "status": {
+          "range": [
+            "Status"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": ""
+        },
+        "handle": {
+          "range": [
+            "string"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "For Actor. Email, username or agent id."
+        },
+        "kind": {
+          "range": [
+            "ActorKind"
+          ],
+          "required": true,
+          "multivalued": false,
+          "description": ""
+        }
+      },
+      "edges": {
+        "owned_by": {
+          "range": [
+            "Actor"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Accountability. \"This Actor answers for it.\" One owner per node.",
+          "rel_type": "OWNED_BY"
+        },
+        "part_of": {
+          "range": [
+            "Actor"
+          ],
+          "required": false,
+          "multivalued": false,
+          "description": "Containment. \"This lives inside that.\" The tree skeleton: task part_of epic or initiative, epic part_of initiative, key_result part_of objective, person part_of team. Initiatives, objectives, documents and signals are part_of the Project. Exactly one parent per node. Every node except the Project has one, so every chain ends at the root.",
+          "rel_type": "PART_OF"
+        },
+        "member_of": {
+          "range": [
+            "Project"
+          ],
+          "required": false,
+          "multivalued": true,
+          "description": "Access link. \"This Actor works on that Project, with this role.\" Carries a required `role` property (admin, contributor or viewer). A team can be a member, so its people inherit the role through part_of. Different from owned_by: membership grants access, ownership assigns accountability.",
+          "edge_properties": {
+            "role": {
+              "range": "Role",
+              "required": true
+            }
+          },
+          "rel_type": "MEMBER_OF"
+        }
+      },
+      "rules": []
+    }
+  },
+  "enums": {
+    "Status": {
+      "proposed": {
+        "description": "Suggested (often by an agent), not yet accepted by a human."
+      },
+      "active": {
+        "description": "Currently valid or in progress."
+      },
+      "done": {
+        "description": "Completed or achieved."
+      },
+      "cancelled": {
+        "description": "Stopped before completion. Kept for history, not used as context."
+      },
+      "archived": {
+        "description": "No longer relevant. Kept for history, not used as context."
+      }
+    },
+    "GoalLevel": {
+      "objective": {
+        "description": "Qualitative outcome the project wants, 1-2 quarters. Answers why the work exists.",
+        "allowed_parent": "Project"
+      },
+      "key_result": {
+        "description": "Measurable target that proves an objective is met. Must have a target.",
+        "allowed_parent": "Goal:objective"
+      }
+    },
+    "WorkKind": {
+      "initiative": {
+        "description": "Bundle of work pursuing goals. Weeks to months. Must serve at least one goal.",
+        "allowed_parent": "Project",
+        "requires": "serves"
+      },
+      "epic": {
+        "description": "Optional chunk of an initiative, shippable on its own. Skip it for small initiatives.",
+        "allowed_parent": "WorkItem:initiative"
+      },
+      "task": {
+        "description": "Smallest unit one actor can finish. The default.",
+        "allowed_parent": "WorkItem:epic,WorkItem:initiative"
+      },
+      "bug": {
+        "description": "Something that was supposed to work and does not.",
+        "allowed_parent": "WorkItem:epic,WorkItem:initiative"
+      }
+    },
+    "DocKind": {
+      "spec": {
+        "description": "Defines what to build and how it must behave."
+      },
+      "design": {
+        "description": "Visual or structural design artifact (mockup, flow, architecture)."
+      },
+      "guideline": {
+        "description": "Standing rule or convention (brand, code style, process)."
+      },
+      "reference": {
+        "description": "Background material that does not prescribe anything."
+      }
+    },
+    "DeliverableKind": {
+      "commit": {
+        "description": "A code change, identified by its commit SHA (put the SHA in uri as a commit URL or sha)."
+      },
+      "pull_request": {
+        "description": "A pull or merge request. uri is its link."
+      },
+      "document": {
+        "description": "A document or design artifact the work created. uri is where it lives."
+      },
+      "other": {
+        "description": "Any other result."
+      }
+    },
+    "SignalKind": {
+      "metric": {
+        "description": "A measured number at a point in time. Link it to a key result with about."
+      },
+      "feedback": {
+        "description": "What a user, customer or stakeholder said."
+      },
+      "research": {
+        "description": "Synthesized finding from interviews, analysis or market study."
+      },
+      "experiment": {
+        "description": "Result of a test with a hypothesis and outcome."
+      }
+    },
+    "ActorKind": {
+      "person": {
+        "description": "A human."
+      },
+      "team": {
+        "description": "A group of actors. Members link to it with part_of."
+      },
+      "agent": {
+        "description": "An AI agent with its own identity, so its changes are attributable."
+      }
+    },
+    "Role": {
+      "admin": {
+        "description": "Manage members and structure, accept agent proposals, archive anything."
+      },
+      "contributor": {
+        "description": "Create and edit nodes. Default for agents, whose new nodes start as proposed."
+      },
+      "viewer": {
+        "description": "Read only."
+      }
+    }
+  }
+}

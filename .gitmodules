@@ -1,0 +1,3 @@
+[submodule "florque-memory"]
+	path = florque-memory
+	url = git@github.com:Florque/florque-memory.git
