@@ -26,8 +26,7 @@ into its own repository. Everything lands inside `PROJECT_DIR`:
 | Path | What |
 |---|---|
 | `.asdlc/venv` | florque-memory (`memory-engine`, from the toolkit's submodule) and the `asdlc` CLI |
-| `.asdlc/toolkit` | path of the toolkit that this project was installed from |
-| `.asdlc/data` | graph databases and the generated `asdlc-memory` skill |
+| `.asdlc/data` | the project graph `asdlc.lbdb` (created by the install) and the generated `asdlc-memory` skill |
 | `.asdlc/ontologies.json` | ontologies registered for this project (created on demand) |
 | `.claude/skills` | links to `asdlc-memory` and the ASDLC skills, read by Claude Code |
 | `scripts/asdlc` | the project's CLI wrapper, used by every skill (copied from the toolkit) |
@@ -36,8 +35,7 @@ The installer runs `uv sync --frozen` with the toolkit's lock file, builds the m
 ontology, links the skills, and runs `scripts/asdlc doctor`. It never changes the project graph
 (`.asdlc/data/asdlc.lbdb`), and it verifies that at the end. Start a new agent session in the project afterwards.
 
-Only `.asdlc/data/asdlc.lbdb` is meant for version control. The venv, toolkit pointer and generated skills are
-ignored. Note that `.claude/skills` links are absolute paths to the toolkit, so they are per machine.
+Only `.asdlc/data/asdlc.lbdb` is meant for version control. The venv and generated skills are ignored. Note that `.claude/skills` links are absolute paths to the toolkit, so they are per machine.
 
 ## Ontology
 

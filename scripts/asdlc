@@ -1,9 +1,9 @@
 #!/usr/bin/env sh
 # Run a project's asdlc CLI. The project is the directory this file lives in (<project>/scripts/asdlc).
-# Its environment, data and skills are inside the project; the toolkit path is read from <project>/.asdlc/toolkit.
+# Its environment, graph and skills are all inside the project.
 # Overrides: MEMORY_DATA_DIR, ASDLC_MEMORY_BIN, ASDLC_SKILL_DIR, ASDLC_HOME (for tests and scratch runs).
 root="$(cd "$(dirname "$0")/.." && pwd -P)"
-[ -f "$root/.asdlc/toolkit" ] || { echo "error: $root is not installed; run the toolkit's scripts/install.sh $root" >&2; exit 1; }
+[ -x "$root/.asdlc/venv/bin/asdlc" ] || { echo "error: $root is not installed; run the toolkit's scripts/install.sh $root" >&2; exit 1; }
 export MEMORY_DATA_DIR="${MEMORY_DATA_DIR:-$root/.asdlc/data}"
 export ASDLC_MEMORY_BIN="${ASDLC_MEMORY_BIN:-$root/.asdlc/venv/bin/memory-engine}"
 export ASDLC_SKILL_DIR="${ASDLC_SKILL_DIR:-$root/.claude/skills}"
